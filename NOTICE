@@ -1,0 +1,17 @@
+This program is an independent implementation of the classical nonogram
+solving pipeline — exact line solving by dynamic programming, probing
+(singleton consistency: each unknown cell tried both ways under propagation,
+with contradictions fixed and common deductions merged) and depth-first
+search — written for the make.fun nonogram-solver-01 bounty.
+
+The techniques are the published ones behind the well-known public solvers
+the contest names: pbnsolve (Jan Wolter, Apache-2.0; line solving, probing
+and backtracking) and the CGI Lab solver (propagation, fully probing and
+backtracking). The line solver here is a counting variant: one DP pass over
+a line yields both its forced cells and its number of completions, and the
+search branches on the line and cell with the smallest expected remaining
+space. No code is shared with the kit's baseline (make.fun's line-guess
+1.0.0, derived from thomasr's nonogram-solver, Apache-2.0).
+
+All search budgets are counted in line-DP evaluations, never the clock, so
+repeated runs write identical bytes. Node.js built-ins only.
